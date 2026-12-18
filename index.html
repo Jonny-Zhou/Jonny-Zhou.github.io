@@ -7,54 +7,55 @@
 <meta name="description" content="zContainer：带真桌面的 iOS 容器应用，内置 SideStore 签名与软件源，无需越狱即可运行多个应用。">
 <link rel="icon" href="assets/favicon.png">
 <style>
-:root{--accent:#CE55A2;--accent-dark:#A83E84;--ink:#1c1e21;--muted:#606770;--bg:#fff;--soft:#fdf3f9;--line:#e8e2e6;--radius:14px}
+:root{color-scheme:light dark;--accent:#CE55A2;--accent-dark:#A83E84;--ink:#2a2126;--muted:#7a6a72;--bg:#fbf6f8;--surface:#fffdfd;--soft:#fbeef5;--line:#efe0e8;--radius:14px;--nav-bg:rgba(251,246,248,.92);--hero-grad:linear-gradient(160deg,#fbeef5,#fbf6f8);--footer-bg:#f6edf2;--warn-bg:#fff8e6;--warn-line:#f0d9a0;--shadow:0 2px 12px rgba(206,85,162,.07);--grid-line:rgba(206,85,162,.06)}
+@media(prefers-color-scheme:dark){:root{--accent:#E879B8;--accent-dark:#F0A3CC;--ink:#f2eef0;--muted:#b8aeb4;--bg:#161114;--surface:#221a1f;--soft:#2c1f27;--line:#3d2f38;--nav-bg:rgba(22,17,20,.92);--hero-grad:linear-gradient(160deg,#2c1f27,#161114);--footer-bg:#1c1519;--warn-bg:#2e2716;--warn-line:#6b5a2e;--shadow:0 2px 12px rgba(0,0,0,.35);--grid-line:rgba(232,121,184,.07)}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15.5px}
 a{color:var(--accent-dark);text-decoration:none}
 a:hover{text-decoration:underline}
-nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-nav .wrap{max-width:1080px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
-nav img{width:32px;height:32px;border-radius:8px}
-nav .brand{font-weight:700;font-size:18px;color:var(--ink)}
+nav{position:sticky;top:0;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{max-width:1024px;margin:auto;display:flex;align-items:center;gap:14px;padding:8px 20px}
+nav img{width:28px;height:28px;border-radius:7px}
+nav .brand{font-weight:700;font-size:16px;color:var(--ink)}
 nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
-nav .links a{color:var(--ink);font-size:15px}
-.hero{background:linear-gradient(160deg,#fdf3f9,#fff);text-align:center;padding:64px 20px 56px}
-.hero img{width:128px;height:128px;border-radius:28px;box-shadow:0 10px 30px rgba(206,85,162,.35)}
-.hero h1{font-size:44px;margin:18px 0 8px}
-.hero p.tag{font-size:19px;color:var(--muted);max-width:640px;margin:auto}
+nav .links a{color:var(--ink);font-size:14px}
+.hero{background:var(--hero-grad);background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px),var(--hero-grad);background-size:36px 36px,36px 36px,auto;text-align:center;padding:48px 20px 42px}
+.hero img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(206,85,162,.3)}
+.hero h1{font-size:36px;margin:14px 0 6px;letter-spacing:-.5px}
+.hero p.tag{font-size:16.5px;color:var(--muted);max-width:640px;margin:auto}
 .badge{display:inline-block;margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:14px;color:var(--accent-dark)}
-.btns{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:600;font-size:16px}
+.btns{margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 22px;border-radius:999px;font-weight:600;font-size:15px}
 .btn.primary{background:var(--accent);color:#fff}
 .btn.primary:hover{background:var(--accent-dark);text-decoration:none}
-.btn.ghost{border:1.5px solid var(--accent);color:var(--accent-dark);background:#fff}
+.btn.ghost{border:1.5px solid var(--accent);color:var(--accent-dark);background:var(--surface);box-shadow:var(--shadow)}
 .btn.ghost:hover{background:var(--soft);text-decoration:none}
-section{max-width:1080px;margin:auto;padding:56px 20px 8px}
-h2{font-size:30px;margin-bottom:8px}
+section{max-width:1024px;margin:auto;padding:44px 20px 8px}
+h2{font-size:26px;margin-bottom:6px;letter-spacing:-.3px}
 .sub{color:var(--muted);margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--surface);box-shadow:var(--shadow)}
 .card h3{font-size:18px;margin-bottom:6px}
 .card p{color:var(--muted);font-size:15px}
-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
 th{background:var(--soft)}
 tr:last-child td{border-bottom:none}
 code{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px;word-break:break-all}
-.srcbox{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;flex-wrap:wrap}
+.srcbox{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;flex-wrap:wrap}
 .srcbox .name{font-weight:600;min-width:150px}
 .srcbox code{flex:1}
-.copybtn{border:1.5px solid var(--accent);color:var(--accent-dark);background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-size:14px}
+.copybtn{border:1.5px solid var(--accent);color:var(--accent-dark);background:var(--surface);border-radius:999px;padding:6px 16px;cursor:pointer;font-size:14px}
 .copybtn:hover{background:var(--soft)}
 ol.steps{padding-left:22px}
 ol.steps li{margin-bottom:10px}
-details{border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:12px;background:#fff}
+details{border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:12px;background:var(--surface);box-shadow:var(--shadow)}
 details summary{font-weight:600;cursor:pointer;font-size:16px}
 details p{color:var(--muted);margin-top:8px;font-size:15px}
-.warn{background:#fff8e6;border:1px solid #f0d9a0;border-radius:var(--radius);padding:16px 20px;font-size:15px;margin-bottom:20px}
-footer{margin-top:64px;border-top:1px solid var(--line);background:#faf7f9;padding:32px 20px;text-align:center;color:var(--muted);font-size:14px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 20px;font-size:15px;margin-bottom:20px}
+footer{margin-top:64px;border-top:1px solid var(--line);background:var(--footer-bg);padding:32px 20px;text-align:center;color:var(--muted);font-size:14px}
 footer a{color:var(--accent-dark)}
-@media(max-width:640px){.hero h1{font-size:34px}nav .links{gap:12px;font-size:14px}}
+@media(max-width:640px){.hero h1{font-size:34px}.hero{padding:44px 16px 40px}.hero img{width:104px;height:104px}nav .wrap{gap:10px;padding:8px 14px}nav .links{gap:4px 14px;font-size:14px}nav .links a{padding:8px 2px}section{padding:40px 16px 8px}h2{font-size:25px}.btn{padding:13px 24px;min-height:44px}.copybtn{min-height:44px;padding:10px 18px}.srcbox code{flex-basis:100%}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:130px}details summary{padding:6px 0;min-height:32px}}
 </style>
 </head>
 <body>
@@ -70,7 +71,7 @@ footer a{color:var(--accent-dark)}
 <img src="assets/icon.png" alt="zContainer 图标">
 <h1>zContainer</h1>
 <p class="tag">带真桌面的 iOS 容器应用。无需越狱，在一个应用里运行多个应用，内置 SideStore 负责签名与刷新。</p>
-<span class="badge">最新版本 2.0.0.6 · iOS 17.0+</span>
+<span class="badge">最新版本 2.0.0.7 · iOS 17.0+</span>
 <div class="btns">
 <a class="btn primary" href="https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa">下载二合一版</a>
 <a class="btn ghost" href="https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa">下载独立版</a>
@@ -97,7 +98,7 @@ footer a{color:var(--accent-dark)}
 <tr><th>版本</th><th>独立版</th><th>二合一版（推荐）</th></tr>
 <tr><td>包含内容</td><td>仅 zContainer</td><td>zContainer + 内置 SideStore</td></tr>
 <tr><td>签名方式</td><td>需另装 AltStore / SideStore 签名</td><td>内置 SideStore 自行签名与续签</td></tr>
-<tr><td>当前版本</td><td>2.0.0.6（约 11 MB）</td><td>2.0.0.6（约 26 MB）</td></tr>
+<tr><td>当前版本</td><td>2.0.0.7（约 11 MB）</td><td>2.0.0.7（约 26 MB）</td></tr>
 <tr><td>下载</td><td><a href="https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa">zContainer.ipa</a></td><td><a href="https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa">zContainer+SideStore.ipa</a></td></tr>
 </table>
 <p style="margin-top:14px;color:var(--muted);font-size:15px">系统要求：iOS / iPadOS 17.0 或更高。更新时覆盖安装即可，不要卸载（卸载会丢失容器内应用与数据）。</p>
