@@ -1,29 +1,152 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jonny</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zContainer — 桌面式 iOS 容器</title>
+<meta name="description" content="zContainer：带真桌面的 iOS 容器应用，内置 SideStore 签名与软件源，无需越狱即可运行多个应用。">
+<link rel="icon" href="assets/favicon.png">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #fafafa;
-    color: #1a1a1a;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .wrap { text-align: center; padding: 24px; }
-  h1 { font-size: 40px; font-weight: 700; letter-spacing: 1px; }
-  p { margin-top: 12px; font-size: 16px; color: #888; }
+:root{--accent:#CE55A2;--accent-dark:#A83E84;--ink:#1c1e21;--muted:#606770;--bg:#fff;--soft:#fdf3f9;--line:#e8e2e6;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:var(--accent-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{max-width:1080px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
+nav img{width:32px;height:32px;border-radius:8px}
+nav .brand{font-weight:700;font-size:18px;color:var(--ink)}
+nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--ink);font-size:15px}
+.hero{background:linear-gradient(160deg,#fdf3f9,#fff);text-align:center;padding:64px 20px 56px}
+.hero img{width:128px;height:128px;border-radius:28px;box-shadow:0 10px 30px rgba(206,85,162,.35)}
+.hero h1{font-size:44px;margin:18px 0 8px}
+.hero p.tag{font-size:19px;color:var(--muted);max-width:640px;margin:auto}
+.badge{display:inline-block;margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:14px;color:var(--accent-dark)}
+.btns{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:600;font-size:16px}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark);text-decoration:none}
+.btn.ghost{border:1.5px solid var(--accent);color:var(--accent-dark);background:#fff}
+.btn.ghost:hover{background:var(--soft);text-decoration:none}
+section{max-width:1080px;margin:auto;padding:56px 20px 8px}
+h2{font-size:30px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+th{background:var(--soft)}
+tr:last-child td{border-bottom:none}
+code{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px;word-break:break-all}
+.srcbox{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;flex-wrap:wrap}
+.srcbox .name{font-weight:600;min-width:150px}
+.srcbox code{flex:1}
+.copybtn{border:1.5px solid var(--accent);color:var(--accent-dark);background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-size:14px}
+.copybtn:hover{background:var(--soft)}
+ol.steps{padding-left:22px}
+ol.steps li{margin-bottom:10px}
+details{border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:12px;background:#fff}
+details summary{font-weight:600;cursor:pointer;font-size:16px}
+details p{color:var(--muted);margin-top:8px;font-size:15px}
+.warn{background:#fff8e6;border:1px solid #f0d9a0;border-radius:var(--radius);padding:16px 20px;font-size:15px;margin-bottom:20px}
+footer{margin-top:64px;border-top:1px solid var(--line);background:#faf7f9;padding:32px 20px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--accent-dark)}
+@media(max-width:640px){.hero h1{font-size:34px}nav .links{gap:12px;font-size:14px}}
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Jonny</h1>
-    <p>建设中</p>
-  </div>
+<nav><div class="wrap">
+<img src="assets/icon.png" alt="zContainer 图标">
+<span class="brand">zContainer</span>
+<div class="links">
+<a href="#features">功能</a><a href="#download">下载</a><a href="#sources">源地址</a><a href="#install">安装</a><a href="#faq">常见问题</a>
+<a href="https://github.com/Jonny-Zhou/zContainer">GitHub</a>
+</div></div></nav>
+
+<header class="hero">
+<img src="assets/icon.png" alt="zContainer 图标">
+<h1>zContainer</h1>
+<p class="tag">带真桌面的 iOS 容器应用。无需越狱，在一个应用里运行多个应用，内置 SideStore 负责签名与刷新。</p>
+<span class="badge">最新版本 2.0.0.6 · iOS 17.0+</span>
+<div class="btns">
+<a class="btn primary" href="https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa">下载二合一版</a>
+<a class="btn ghost" href="https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa">下载独立版</a>
+</div>
+</header>
+
+<section id="features">
+<h2>功能</h2>
+<p class="sub">桌面、容器、签名，一站齐全。</p>
+<div class="grid">
+<div class="card"><h3>真桌面</h3><p>桌面式主屏：图标、文件夹、壁纸（图片 / LivePhoto / 视频 / 互动壁纸），像用手机桌面一样管理容器里的应用。</p></div>
+<div class="card"><h3>内置 SideStore</h3><p>二合一版内置 SideStore，签名、续签、安装都在容器内完成。统一签名：容器只占一个签名位，里面的应用不额外消耗 App ID。</p></div>
+<div class="card"><h3>软件源</h3><p>桌面内置软件源应用，添加源地址后浏览、下载、更新应用，下载完直接交给安装器。</p></div>
+<div class="card"><h3>多任务</h3><p>应用以窗口方式运行，可切换、可关闭；悬浮按钮一键回桌面，长按关闭全部应用。</p></div>
+<div class="card"><h3>模块系统</h3><p>支持 Tweaks 模块（dylib），导入即自动签名；模块可在线更新，例如 SideStore 汉化模块。</p></div>
+<div class="card"><h3>无需越狱</h3><p>普通侧载即可安装，容器内应用在独立沙盒中运行，数据互不干扰；同一应用可建多个容器。</p></div>
+</div>
+</section>
+
+<section id="download">
+<h2>下载</h2>
+<p class="sub">两个版本按需选择，更新记录见 <a href="https://github.com/Jonny-Zhou/zContainer/releases">GitHub Releases</a>。</p>
+<table>
+<tr><th>版本</th><th>独立版</th><th>二合一版（推荐）</th></tr>
+<tr><td>包含内容</td><td>仅 zContainer</td><td>zContainer + 内置 SideStore</td></tr>
+<tr><td>签名方式</td><td>需另装 AltStore / SideStore 签名</td><td>内置 SideStore 自行签名与续签</td></tr>
+<tr><td>当前版本</td><td>2.0.0.6（约 11 MB）</td><td>2.0.0.6（约 26 MB）</td></tr>
+<tr><td>下载</td><td><a href="https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa">zContainer.ipa</a></td><td><a href="https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa">zContainer+SideStore.ipa</a></td></tr>
+</table>
+<p style="margin-top:14px;color:var(--muted);font-size:15px">系统要求：iOS / iPadOS 17.0 或更高。更新时覆盖安装即可，不要卸载（卸载会丢失容器内应用与数据）。</p>
+</section>
+
+<section id="sources">
+<h2>源地址</h2>
+<p class="sub">把源地址添加到 AltStore / SideStore，即可在应用内获取更新。</p>
+<div class="srcbox"><span class="name">zContainer 二合一</span><code id="s1">https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/apps.json</code><button class="copybtn" onclick="cp('s1',this)">复制</button></div>
+<div class="srcbox"><span class="name">zContainer 独立版</span><code id="s2">https://github.com/Jonny-Zhou/zContainer/releases/download/zc/apps.json</code><button class="copybtn" onclick="cp('s2',this)">复制</button></div>
+<div class="srcbox"><span class="name">Jonny's Apps 合并源</span><code id="s3">https://raw.githubusercontent.com/Jonny-Zhou/Source/release/apps.json</code><button class="copybtn" onclick="cp('s3',this)">复制</button></div>
+</section>
+
+<section id="install">
+<h2>安装</h2>
+<p class="sub">推荐顺序：选版本 → 安装 → 完成配对 → 开始使用。</p>
+<div class="warn">请只从本页或 GitHub 官方 Releases 下载。第三方改包可能窃取容器内数据（包括登录凭据），不要使用来路不明的安装包。</div>
+<ol class="steps">
+<li><strong>准备签名工具。</strong>电脑端装 AltServer，或使用远程 AltServer；手机端装 AltStore Classic / SideStore。</li>
+<li><strong>安装 zContainer。</strong>用 AltStore / SideStore 打开上方下载的 IPA 完成安装（二合一版之后可自签自续）。</li>
+<li><strong>完成配对（二合一版）。</strong>首次打开内置 SideStore，按提示完成无线配对（需要本地网络权限），配对成功后即可签名与安装应用。</li>
+<li><strong>导入证书。</strong>在 SideStore 设置中登录 Apple ID 并导入证书，开启后台刷新，容器与应用会自动续签。</li>
+<li><strong>安装应用。</strong>在桌面打开「软件源」添加源地址下载应用，或把 IPA 文件分享给 zContainer 安装。</li>
+</ol>
+</section>
+
+<section id="faq">
+<h2>常见问题</h2>
+<p class="sub">先看这里，多数问题都有现成答案。</p>
+<details><summary>免费 Apple ID 能装几个应用？</summary><p>免费账号每周 10 个 App ID、同时激活 3 个应用。zContainer 采用统一签名：容器本身占 4 个 App ID（含扩展），容器内的应用不再额外消耗，内置 SideStore 也不占名额。</p></details>
+<details><summary>配对失败 / 找不到设备怎么办？</summary><p>确认手机与电脑（或远程 AltServer）在同一网络、已允许本地网络权限；Anisette 服务器可在 SideStore 设置中切换。仍失败时，重置配对文件后重新配对。</p></details>
+<details><summary>续签失败、提示会话过期？</summary><p>多为 Apple 登录会话过期。在 SideStore 中重新登录 Apple ID；若仍失败，重置 adi.pb 后重新登录。网络正常时后台刷新会自动完成续签。</p></details>
+<details><summary>应用打不开或闪退？</summary><p>先确认 IPA 已解密且与 iOS 版本兼容；更新 zContainer 到最新版后重试。日志位于 zContainer 的 Documents/Logs/ZCSS.log，反馈问题时附上日志更容易定位。</p></details>
+<details><summary>更新 zContainer 会丢数据吗？</summary><p>覆盖安装不会丢。不要卸载重装，卸载会删除容器内全部应用与数据。</p></details>
+<details><summary>模块怎么装？</summary><p>在 zContainer 设置的模块管理中导入 dylib 文件，导入后自动签名启用。SideStore 汉化模块支持在线更新，更新后重启 SideStore 生效。</p></details>
+</section>
+
+<section id="changelog">
+<h2>更新日志</h2>
+<p class="sub">每个版本的更新与修复记录在 GitHub Releases 中，源内也会同步推送更新说明。</p>
+<p><a class="btn ghost" href="https://github.com/Jonny-Zhou/zContainer/releases">查看全部版本</a></p>
+</section>
+
+<footer>
+<p>zContainer 由 Jonny 维护 · 源码：<a href="https://github.com/Jonny-Zhou/zContainer">github.com/Jonny-Zhou/zContainer</a></p>
+<p>基于 LiveContainer（作者 khanhduytran0）与 zContainer（作者 Zeus）开发，遵循 AGPL-3.0 许可证。SideStore 为 SideStore 团队作品，同样遵循其开源许可证。</p>
+</footer>
+<script>
+function cp(id,btn){var t=document.getElementById(id).textContent;navigator.clipboard.writeText(t).then(function(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1500)})}
+</script>
 </body>
 </html>
