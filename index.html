@@ -168,6 +168,31 @@ function zcApplyLang(lang){window.__zcLang=lang;document.documentElement.lang=(l
 (function(){var saved=null;try{saved=localStorage.getItem('zc-lang')}catch(e){}var lang=(saved==='en'||saved==='zh')?saved:((navigator.language||'').toLowerCase().indexOf('en')===0?'en':'zh');zcApplyLang(lang)})();
 document.getElementById('langbtn').addEventListener('click',function(){var next=window.__zcLang==='en'?'zh':'en';zcApplyLang(next);try{localStorage.setItem('zc-lang',next)}catch(e){}});
 if(window.matchMedia){matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){var saved=null;try{saved=localStorage.getItem('zc-theme')}catch(err){}if(saved!=='dark'&&saved!=='light'){document.documentElement.setAttribute('data-theme',e.matches?'dark':'light')}})}
+
+/* 版本自动同步：运行时拉 GitHub Release（zc / zc-ss 标签），失败保留页面写死值 */
+(function(){
+  function mb(n){return (n/1000000).toFixed(1)}
+  function get(tag){
+    return fetch('https://api.github.com/repos/Jonny-Zhou/zContainer/releases/tags/'+tag)
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(d){
+        var m=(d.name||'').match(/\d+\.\d+\.\d+\.\d+/);
+        var ipa=(d.assets||[]).filter(function(a){return /\.ipa$/i.test(a.name)})[0];
+        if(!m||!ipa)throw 0;
+        return {v:m[0],size:ipa.size};
+      });
+  }
+  Promise.all([get('zc'),get('zc-ss')]).then(function(r){
+    var std=r[0],combo=r[1];
+    ZC_ZH.hero_badge='最新版本 '+combo.v+' · iOS 17.0+';
+    ZC_EN.hero_badge='Latest '+combo.v+' · iOS 17.0+';
+    ZC_ZH.t_cur1=std.v+'（约 '+mb(std.size)+' MB）';
+    ZC_ZH.t_cur2=combo.v+'（约 '+mb(combo.size)+' MB）';
+    ZC_EN.t_cur1=std.v+' (~'+mb(std.size)+' MB)';
+    ZC_EN.t_cur2=combo.v+' (~'+mb(combo.size)+' MB)';
+    zcApplyLang(window.__zcLang||'zh');
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
