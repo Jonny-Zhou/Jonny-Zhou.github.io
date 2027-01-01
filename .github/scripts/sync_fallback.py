@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """Sync the static fallback version/size in index.html with the latest
-zContainer releases (rolling tags zc / zc-ss). Combo (zc-ss) is the
-authority for the version number; both editions share the number."""
+zContainer release (rolling tag `latest`, which carries both the
+standard and combo IPAs; both editions share the version number)."""
 import json
 import os
 import re
-import sys
 import urllib.request
 
-API = "https://api.github.com/repos/Jonny-Zhou/zContainer/releases/tags/"
+API = "https://api.github.com/repos/Jonny-Zhou/zContainer/releases/tags/latest"
 
 
-def fetch(tag):
-    req = urllib.request.Request(API + tag, headers={
+def fetch():
+    req = urllib.request.Request(API, headers={
         "Accept": "application/vnd.github+json",
         "User-Agent": "zc-site-sync",
     })
@@ -22,11 +21,12 @@ def fetch(tag):
     with urllib.request.urlopen(req, timeout=30) as r:
         d = json.load(r)
     m = re.search(r"\d+\.\d+\.\d+\.\d+", d.get("name") or "")
-    ipa = next((a for a in d.get("assets", [])
-                if a["name"].lower().endswith(".ipa")), None)
-    if not m or not ipa:
-        raise SystemExit(f"release {tag}: version or ipa asset missing")
-    return m.group(0), ipa["size"]
+    assets = {a["name"]: a["size"] for a in d.get("assets", [])}
+    std_size = assets.get("zContainer.ipa")
+    combo_size = assets.get("zContainer+SideStore.ipa")
+    if not m or std_size is None or combo_size is None:
+        raise SystemExit("release latest: version or ipa asset missing")
+    return m.group(0), std_size, combo_size
 
 
 def mb(n):
@@ -34,27 +34,21 @@ def mb(n):
 
 
 def main():
-    std_v, std_size = fetch("zc")
-    combo_v, combo_size = fetch("zc-ss")
-    if std_v != combo_v:
-        # Combo publishes first; standard may lag briefly. Wait for both
-        # to agree so the fallback never shows a half-published pair.
-        print(f"versions differ (zc={std_v}, zc-ss={combo_v}); skipping")
-        return
+    version, std_size, combo_size = fetch()
     with open("index.html", encoding="utf-8") as f:
         s = f.read()
     orig = s
-    s = re.sub(r"2\.0\.0\.\d+", combo_v, s)
+    s = re.sub(r"2\.0\.0\.\d+", version, s)
     # Sizes appear in order: standard then combo, zh then en.
     sizes = iter([mb(std_size), mb(combo_size)] * 2)
     s = re.sub(r"(约 |~)[0-9.]+ MB",
                lambda m: m.group(1) + next(sizes) + " MB", s)
     if s == orig:
-        print(f"fallback already {combo_v}; no change")
+        print(f"fallback already {version}; no change")
         return
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(s)
-    print(f"fallback updated to {combo_v} "
+    print(f"fallback updated to {version} "
           f"(std {mb(std_size)} MB, combo {mb(combo_size)} MB)")
 
 
